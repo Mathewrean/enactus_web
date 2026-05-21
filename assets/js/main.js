@@ -374,7 +374,63 @@ function openProjectModal(projectId) {
 
 function closeModal() {
   document.getElementById('project-modal')?.remove();
+  document.getElementById('member-modal')?.remove();
 }
+
+function openMemberModal(member) {
+  if (!member) return;
+
+  const linkedinHtml = member.linkedin ? `
+    <a class="text-sm text-gray-600 mt-3 inline-block" href="${member.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
+  ` : '';
+
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="modal-overlay" id="member-modal" role="dialog" aria-labelledby="member-title" tabindex="-1">
+      <div class="modal-content">
+        <div class="p-8">
+          <button class="float-right text-2xl" aria-label="Close" onclick="closeModal()">&times;</button>
+          <h2 id="member-title" class="text-3xl font-bold mb-4">${member.name}</h2>
+          <div class="space-y-6">
+            <div class="text-center">
+              <img src="${member.photo}" alt="${member.name}" class="w-48 h-48 rounded-full mx-auto mb-4 object-cover">
+              <p class="text-lg font-semibold">${member.role}</p>
+              ${member.department ? `<p class="text-gray-600">${member.department}</p>` : ''}
+            </div>
+            <div class="prose">
+              <p>${member.bio}</p>
+            </div>
+            ${linkedinHtml}
+          </div>
+        </div>
+      </div>
+    </div>
+  `);
+
+  document.getElementById('member-modal')?.focus();
+}
+
+// Add CSS for member modal
+const memberModalStyle = document.createElement('style');
+memberModalStyle.textContent = `
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+  }
+  .modal-content {
+    background: white;
+    border-radius: 12px;
+    max-width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+`;
+document.head.appendChild(memberModalStyle);
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeModal();
@@ -443,7 +499,7 @@ function renderLeadership() {
   if (!container) return;
   const execs = state.team.filter(m => m.era === 'current' && m.type === 'executive');
   container.innerHTML = execs.map(member => `
-    <div class="card p-6 text-center">
+    <div class="card p-6 text-center cursor-pointer" onclick="openMemberModal(${JSON.stringify(member).replace(/"/g, '&quot;')})">
       <img src="${member.photo}" alt="${member.name}" class="w-32 h-32 rounded-full mx-auto object-cover">
       <h3 class="text-xl font-bold mt-4">${member.name}</h3>
       <p class="text-yellow-600 font-semibold">${member.role}</p>
@@ -469,7 +525,7 @@ function renderDepartments() {
       <h3 class="text-xl font-bold">${name}</h3>
       <div class="mt-4 space-y-3">
         ${members.map(m => `
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-3 cursor-pointer" onclick="openMemberModal(${JSON.stringify(m).replace(/"/g, '&quot;')})">
             <img src="${m.photo}" alt="${m.name}" class="w-12 h-12 rounded-full object-cover">
             <div>
               <div class="font-semibold">${m.name}</div>
@@ -487,7 +543,7 @@ function renderMemberSpotlight() {
   if (!container) return;
   const current = state.team.filter(m => m.era === 'current');
   container.innerHTML = current.map(member => `
-    <div class="swiper-slide text-center">
+    <div class="swiper-slide text-center cursor-pointer" onclick="openMemberModal(${JSON.stringify(member).replace(/"/g, '&quot;')})">
       <img src="${member.photo}" alt="${member.name}" class="w-20 h-20 rounded-full mx-auto object-cover">
       <p class="mt-2 text-sm font-semibold">${member.name}</p>
     </div>
@@ -510,7 +566,7 @@ function renderPastLeadership() {
       <h3 class="text-lg font-bold">${year}</h3>
       <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
         ${members.map(m => `
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-3 cursor-pointer" onclick="openMemberModal(${JSON.stringify(m).replace(/"/g, '&quot;')})">
             <img src="${m.photo}" alt="${m.name}" class="w-12 h-12 rounded-full object-cover">
             <div>
               <div class="font-semibold">${m.name}</div>

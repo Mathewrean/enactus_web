@@ -24,21 +24,9 @@
     "department": "Executive"
   },
   {
-    "id": "tm-003",
-    "name": "David Ochieng",
-    "role": "Project Manager",
-    "type": "executive",
-    "era": "current",
-    "yearServed": "2025-2026",
-    "photo": "assets/images/davy.jpeg",
-    "bio": "Engineering student overseeing project execution.",
-    "linkedin": null,
-    "department": "Executive"
-  },
-  {
     "id": "tm-004",
     "name": "Eunce Gesare",
-    "role": "Assistant Project Manager",
+    "role": "Project Manager",
     "type": "executive",
     "era": "current",
     "yearServed": "2025-2026",
@@ -47,6 +35,19 @@
     "linkedin": "https://www.linkedin.com/in/eunice-gesare-76730b375/",
     "department": "Executive"
   },
+  {
+    "id": "tm-003",
+    "name": "David Ochieng",
+    "role": "Assistant Project Manager",
+    "type": "executive",
+    "era": "current",
+    "yearServed": "2025-2026",
+    "photo": "assets/images/davy.jpeg",
+    "bio": "Engineering student overseeing project execution.",
+    "linkedin": null,
+    "department": "Executive"
+  },
+  
   {
     "id": "tm-005",
     "name": "Faith Sally",
