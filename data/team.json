@@ -20,7 +20,7 @@
     "yearServed": "2025-2026",
     "photo": "assets/images/vira.jpeg",
     "bio": "2nd year student passionate about technology and leadership, supporting the president in club initiatives.",
-    "linkedin": "https://linkedin.com/in/elvirah-bosibori",
+    "linkedin": "https://www.linkedin.com/in/elvirah-bosibori-044736336/",
     "department": "Executive"
   },
   {
@@ -56,7 +56,7 @@
     "yearServed": "2025-2026",
     "photo": "assets/images/faith.jpeg",
     "bio": "Computer Security student managing finances and budgets.",
-    "linkedin": "https://linkedin.com/in/sally-faith",
+    "linkedin": "https://www.linkedin.com/in/faithotieno067/",
     "department": "Treasury"
   },
   {
@@ -102,9 +102,9 @@
     "type": "department",
     "era": "current",
     "yearServed": "2025-2026",
-    "photo": "assets/images/Eunice.jpeg",
-    "bio": "Planning flawless events and workshops.",
-    "linkedin": "",
+    "photo": "assets/images/okindo.jpeg",
+    "bio": "Keeping events running smoothly through updates and coordination. Understands the importance of communication and organization in event management using social media tools.",
+    "linkedin": "https://www.linkedin.com/in/augostine-okindo-015349394/",
     "department": "Events"
   },
   {
@@ -115,8 +115,8 @@
     "era": "current",
     "yearServed": "2023-2026",
     "photo": "assets/images/archvewin.jpeg",
-    "bio": "Connecting with local communities.",
-    "linkedin": "",
-    "department": "Community"
+    "bio": "Lecturer in Department of E-learning, providing guidance and support to the club. With a background in education and technology, he helps bridge the gap between academic knowledge and practical application for students.",
+    "linkedin": "https://www.linkedin.com/in/eddy-otieno-5506a373/",
+    "department": "Executive"
   }
 ]
