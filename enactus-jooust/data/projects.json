@@ -1,18 +1,18 @@
 [
   {
     "id": "proj-001",
-    "name": "Smart Farming Initiative",
+    "name": "Rechiro",
     "category": "Agriculture",
     "status": "Ongoing",
-    "shortDescription": "IoT sensors for smallholder farmers to optimize irrigation and yields.",
-    "problem": "Water scarcity and inefficient farming practices affecting yields.",
-    "solution": "Solar-powered soil moisture sensors with mobile app alerts.",
+    "shortDescription": "An online marketplace connecting fishermen directly to buyers, improving market access and pricing.",
+    "problem": "Small-scale fishers struggle to access consistent markets and often receive unfair prices from middlemen.",
+    "solution": "Rechiro is a web and digital marketplace that connects fishermen to buyers, improving visibility and streamlining sales.",
     "impact": {
       "people": 150,
-      "revenue": "KES 120,000"
+      "revenue": "Not Yet Monetized"
     },
     "images": [
-      "assets/images/project-1.jpg"
+      "assets/images/rechiro_logo.png"
     ],
     "testimonials": [
       {

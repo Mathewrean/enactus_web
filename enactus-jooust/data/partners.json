@@ -15,44 +15,9 @@
   },
   {
     "name": "JOOUST Administration",
-    "logo": "assets/images/partner-3.png",
+    "logo": "assets/images/jooust_logo.png",
     "tier": "Gold",
     "testimonial": "Our university's flagship entrepreneurship team.",
     "website": "https://jooust.ac.ke"
-  },
-  {
-    "name": "Equity Bank",
-    "logo": "assets/images/partner-4.png",
-    "tier": "Silver",
-    "testimonial": "Financing youth-led innovations.",
-    "website": "https://equitybankgroup.com"
-  },
-  {
-    "name": "Bondo County Government",
-    "logo": "assets/images/partner-5.png",
-    "tier": "Silver",
-    "testimonial": "Partnering for local development.",
-    "website": "https://bondocounty.go.ke"
-  },
-  {
-    "name": "Green Africa Foundation",
-    "logo": "assets/images/partner-6.png",
-    "tier": "Silver",
-    "testimonial": "Aligned with our environmental goals.",
-    "website": "https://greenafrica.org"
-  },
-  {
-    "name": "TechHub Kenya",
-    "logo": "assets/images/partner-7.png",
-    "tier": "Bronze",
-    "testimonial": "Providing mentorship and resources.",
-    "website": "https://techhub.co.ke"
-  },
-  {
-    "name": "Local Farmers Co-op",
-    "logo": "assets/images/partner-8.png",
-    "tier": "Bronze",
-    "testimonial": "Essential partners in agriculture projects.",
-    "website": ""
   }
 ]

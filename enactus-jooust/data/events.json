@@ -10,36 +10,6 @@
     "gallery": []
   },
   {
-    "id": "evt-002",
-    "title": "Project Launch: Smart Farming 2.0",
-    "date": "2025-03-20T14:00:00",
-    "venue": "JOOUST Agriculture Field",
-    "status": "upcoming",
-    "description": "Launch of expanded IoT farming network.",
-    "registrationLink": "https://forms.gle/farminglaunch",
-    "gallery": []
-  },
-  {
-    "id": "evt-003",
-    "title": "National Enactus Conference",
-    "date": "2025-06-10T09:00:00",
-    "venue": "Nairobi",
-    "status": "upcoming",
-    "description": "Representing JOOUST at nationals.",
-    "registrationLink": "",
-    "gallery": []
-  },
-  {
-    "id": "evt-004",
-    "title": "Workshop: Sustainable Briquettes",
-    "date": "2025-04-05T11:00:00",
-    "venue": "JOOUST Community Hall",
-    "status": "upcoming",
-    "description": "Training communities on waste-to-fuel production.",
-    "registrationLink": "https://forms.gle/briquettes",
-    "gallery": []
-  },
-  {
     "id": "evt-005",
     "title": "2024 Regional Quarterfinals",
     "date": "2024-09-15T00:00:00",
