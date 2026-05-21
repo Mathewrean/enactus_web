@@ -1,24 +1,29 @@
 [
   {
     "id": "evt-001",
-    "title": "Annual Impact Showcase 2025",
+    "title": "Annual Enactus National Expo 2026",
     "date": "2025-11-15T10:00:00",
-    "venue": "JOOUST Main Auditorium, Bondo",
+    "venue": "University of Nairobi, Bondo",
     "status": "upcoming",
-    "description": "Celebrating our projects with demos, awards, and networking.",
+    "description": "Presenting our projects with demos, awards, and networking.",
     "registrationLink": "https://forms.gle/demo123",
     "gallery": []
   },
   {
     "id": "evt-005",
-    "title": "2024 Regional Quarterfinals",
-    "date": "2024-09-15T00:00:00",
-    "venue": "Kisumu",
+    "title": "Annual Enactus National Expo 2024",
+    "date": "2025-07-18T00:00:00",
+    "venue": "Ngong Hills Hotel, Nairobi",
     "status": "past",
-    "description": "Advanced to semis with Smart Farming project.",
+    "description": "Presented our two projects. That is ATM solar power and sustainable digital finshing.",
     "registrationLink": "",
     "gallery": [
-      "assets/images/event-3.jpg"
+      "assets/images/DSC_0932.JPG",
+      "assets/images/DSC_0941.JPG",
+      "assets/images/DSC_1214.JPG",
+      "assets/images/DSC_1327.JPG", 
+      "assets/images/DSC_1370.JPG", 
+      "assets/images/DSC_1373.JPG"
     ]
   },
   {
