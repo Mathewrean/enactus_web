@@ -753,8 +753,8 @@ function eventCard(evt) {
 
 function pastEventCard(evt, idx) {
   const date = new Date(evt.date).toLocaleDateString();
-  const gallery = (evt.gallery || []).map(img => `
-    <div class="swiper-slide"><img src="${img}" alt="${evt.title}" class="w-full h-48 object-cover rounded-xl cursor-pointer" onclick="openEventImageModal('${evt.title}', ${JSON.stringify(evt.gallery || []).replace(/"/g, '&quot;')}, ${idx})"></div>
+  const gallery = (evt.gallery || []).map((img, imgIdx) => `
+    <div class="swiper-slide"><img src="${img}" alt="${evt.title}" class="w-full h-48 object-cover rounded-xl cursor-pointer" onclick="openEventImageModal('${evt.title}', ${JSON.stringify(evt.gallery || []).replace(/"/g, '&quot;')}, ${imgIdx})"></div>
   `).join('');
 
   return `
@@ -843,6 +843,7 @@ function renderJoinProjects() {
 
 // Member of the Hour functionality
 let memberOfHourInterval = null;
+let lastHour = -1;
 
 function getRandomMember() {
   if (state.team.length === 0) return null;
@@ -885,13 +886,21 @@ function startMemberOfTheHour() {
     clearInterval(memberOfHourInterval);
   }
   
+  // Initialize lastHour
+  lastHour = new Date().getHours();
+  
   // Show initial member
   renderMemberOfTheHour();
   
-  // Update every hour
+  // Check every minute if the hour has changed
   memberOfHourInterval = setInterval(() => {
-    renderMemberOfTheHour();
-  }, 60 * 60 * 1000); // 1 hour in milliseconds
+    const currentHour = new Date().getHours();
+    if (currentHour !== lastHour) {
+      // Hour has changed, update the member
+      lastHour = currentHour;
+      renderMemberOfTheHour();
+    }
+  }, 60 * 1000); // Check every minute
 }
 
 function stopMemberOfTheHour() {
