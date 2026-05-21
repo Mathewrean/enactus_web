@@ -12,7 +12,7 @@ A modern, responsive, static website for Enactus JOOUST built with HTML5, Tailwi
 
 ## Folder Structure
 ```
-/enactus-jooust/
+/
 │── index.html
 │── about.html
 │── projects.html
@@ -32,13 +32,16 @@ A modern, responsive, static website for Enactus JOOUST built with HTML5, Tailwi
 │   ├── team.json
 │   └── partners.json
 │
-└── README.md
+├── README.md
+├── .gitignore
+└── .nojekyll
 ```
 
 ## GitHub Pages Deployment
-1. Push the `enactus-jooust` folder to your GitHub repository.
-2. In repository settings, enable GitHub Pages and set the source to the branch containing this folder.
-3. If the site is served from the repository root, move files into the root or configure Pages to serve from `/docs` and copy the folder contents there.
+1. Push the repository to GitHub.
+2. In repository settings, enable GitHub Pages and set the source branch (e.g. `main` / `master`). The site root is the repository root — files must not be nested in a subfolder.
+3. Ensure `.nojekyll` is present at the repo root (included) so GitHub Pages serves all files and directories without Jekyll processing.
+4. Wait for the deployment to complete, then visit `https://<username>.github.io/<repo-name>/` (use `https://<username>.github.io/<repo-name>/index.html` if the root URL shows a directory listing instead of the homepage).
 
 ## Updating Content (JSON Only)
 All dynamic content is loaded from `/data/*.json` with a JavaScript fallback for `file://` usage. Update the JSON files and reload the page.
@@ -66,4 +69,5 @@ Append a new object in `data/partners.json`:
 
 ## Notes
 - The site is fully static and works offline when opened via `index.html`.
-- Update image URLs to local `assets/images` paths when you have brand assets ready.
+- Asset paths are all relative to the repo root (`assets/images/*`)—no `../` traversal is used.
+- Set the GitHub Pages source branch to the branch where this repo lives; do **not** nest the site files in a subfolder.

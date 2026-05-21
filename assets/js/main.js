@@ -36,7 +36,7 @@ const FALLBACK = {
       type: 'executive',
       era: 'current',
       yearServed: '2024-2025',
-      photo: 'assets/images/team-1.jpg',
+      photo: 'assets/images/faith.jpeg',
       bio: 'Passionate about social tech solutions.',
       linkedin: '',
       department: null
