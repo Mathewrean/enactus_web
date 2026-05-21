@@ -334,7 +334,7 @@ function openProjectModal(projectId) {
   const project = state.projects.find(p => p.id === projectId);
   if (!project) return;
 
-  const gallery = (project.images || []).map(img => `<img src="${img}" alt="${project.name}" class="w-full rounded-xl">`).join('');
+  const gallery = (project.images || []).map(img => `<img src="${img}" alt="${project.name}" class="w-full rounded-lg mb-4 object-contain border border-gray-200">`).join('');
   const testimonials = (project.testimonials || []).map(t => `
     <blockquote class="bg-gray-100 p-4 rounded-xl text-gray-700">
       "${t.quote}"
@@ -419,7 +419,7 @@ function openEventImageModal(eventTitle, images, initialIndex = 0) {
           </div>
           
           <div class="relative">
-            <img id="event-modal-image" src="${images[currentIndex]}" alt="${eventTitle} - Image ${currentIndex + 1} of ${images.length}" class="w-full h-96 object-contain rounded-lg border border-gray-200">
+            <img id="event-modal-image" src="${images[currentIndex]}" alt="${eventTitle} - Image ${currentIndex + 1} of ${images.length}" class="w-full max-h-[60vh] object-contain rounded-lg border border-gray-200">
             
             <div id="event-image-counter" class="absolute bottom-2 right-2 text-white bg-black/50 px-3 py-1 rounded text-sm">
               ${currentIndex + 1} / ${images.length}
@@ -513,6 +513,7 @@ memberModalStyle.textContent = `
     align-items: center;
     justify-content: center;
     z-index: 50;
+    padding: 1rem;
   }
   .modal-content {
     background: white;
@@ -522,12 +523,16 @@ memberModalStyle.textContent = `
     overflow-y: auto;
     position: relative;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
   }
   .modal-content img {
     max-width: 100%;
     height: auto;
     display: block;
     margin: 0 auto;
+    object-fit: contain;
+    max-height: 60vh;
   }
 `;
 document.head.appendChild(memberModalStyle);
@@ -907,3 +912,35 @@ memberOfHourStyle.textContent = `
   }
 `;
 document.head.appendChild(memberOfHourStyle);
+
+// Add CSS for all modals to ensure proper image scaling
+const modalStyles = document.createElement('style');
+modalStyles.textContent = `
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 1rem;
+  }
+  .modal-content {
+    background: white;
+    border-radius: 16px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  .modal-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+`;
+document.head.appendChild(modalStyles);
