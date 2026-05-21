@@ -421,7 +421,7 @@ function openEventImageModal(eventTitle, images, initialIndex = 0) {
           </div>
           
           <div class="relative">
-            <img id="event-modal-image" src="${images[currentIndex]}" alt="${eventTitle} - Image ${currentIndex + 1} of ${images.length}" class="w-full max-h-[50vh] object-contain rounded-lg border border-gray-200">
+            <img id="event-modal-image" src="${images[currentIndex]}" alt="${eventTitle} - Image ${currentIndex + 1} of ${images.length}" class="w-full max-h-[40vh] object-contain rounded-lg border border-gray-200">
             
             <div id="event-image-counter" class="absolute bottom-2 right-2 text-white bg-black/50 px-3 py-1 rounded text-sm">
               ${currentIndex + 1} / ${images.length}
