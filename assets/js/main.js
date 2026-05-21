@@ -64,6 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCounters();
     initProjectFilters();
     startCountdown();
+    startMemberOfTheHour();
   });
 });
 
@@ -106,6 +107,7 @@ function renderAll() {
   if (document.querySelector('[data-stats-bar]')) renderStatsBar();
   if (document.querySelector('[data-impact-counters]')) renderImpactCounters();
   if (document.querySelector('[data-join-projects]')) renderJoinProjects();
+  if (document.getElementById('member-of-the-hour-display')) renderMemberOfTheHour();
 }
 
 function initNavigation() {
@@ -728,12 +730,81 @@ function renderJoinProjects() {
   `).join('');
 }
 
-// Skip link focus support
-const skipLink = document.querySelector('.skip-link');
-if (skipLink) {
-  skipLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    const target = document.querySelector('#main-content');
-    if (target) target.focus();
-  });
+// Member of the Hour functionality
+let memberOfHourInterval = null;
+
+function getRandomMember() {
+  if (state.team.length === 0) return null;
+  const randomIndex = Math.floor(Math.random() * state.team.length);
+  return state.team[randomIndex];
 }
+
+function renderMemberOfTheHour() {
+  const container = document.getElementById('member-of-the-hour-display');
+  if (!container) return;
+
+  const member = getRandomMember();
+  if (!member) {
+    container.innerHTML = '<p class="text-gray-500">No team members available</p>';
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="space-y-6">
+      <div class="flex items-center justify-center">
+        <img src="${member.photo}" alt="${member.name}" class="w-24 h-24 rounded-full object-cover border-2 border-yellow-400">
+      </div>
+      <h3 class="text-xl font-bold text-yellow-600">${member.name}</h3>
+      <p class="text-lg font-semibold">${member.role}</p>
+      ${member.department ? `<p class="text-gray-600">${member.department}</p>` : ''}
+      <p class="text-gray-700">${member.bio}</p>
+      ${member.linkedin ? `
+        <a class="inline-block mt-4 px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 transition-colors" 
+           href="${member.linkedin}" target="_blank" rel="noopener">
+          View LinkedIn Profile
+        </a>
+      ` : ''}
+    </div>
+  `;
+}
+
+function startMemberOfTheHour() {
+  // Clear any existing interval
+  if (memberOfHourInterval) {
+    clearInterval(memberOfHourInterval);
+  }
+  
+  // Show initial member
+  renderMemberOfTheHour();
+  
+  // Update every hour
+  memberOfHourInterval = setInterval(() => {
+    renderMemberOfTheHour();
+  }, 60 * 60 * 1000); // 1 hour in milliseconds
+}
+
+function stopMemberOfTheHour() {
+  if (memberOfHourInterval) {
+    clearInterval(memberOfHourInterval);
+    memberOfHourInterval = null;
+  }
+}
+
+// Add CSS for member of the hour
+const memberOfHourStyle = document.createElement('style');
+memberOfHourStyle.textContent = `
+  #member-of-the-hour {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  }
+  #member-of-the-hour-display {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  #member-of-the-hour-display:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+`;
+document.head.appendChild(memberOfHourStyle);

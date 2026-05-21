@@ -22,28 +22,6 @@
     ]
   },
   {
-    "id": "proj-002",
-    "name": "Digital Literacy for Girls",
-    "category": "Education",
-    "status": "Completed",
-    "shortDescription": "Coding bootcamps for rural high school girls.",
-    "problem": "Limited access to tech education for girls in rural areas.",
-    "solution": "6-week coding camps teaching HTML/CSS/JS with donated laptops.",
-    "impact": {
-      "people": 75,
-      "revenue": "KES 80,000"
-    },
-    "images": [
-      "assets/images/project-2.jpg"
-    ],
-    "testimonials": [
-      {
-        "name": "Esther Omondi",
-        "quote": "I built my first website and now dream of becoming a developer."
-      }
-    ]
-  },
-  {
     "id": "proj-003",
     "name": "Eco-Briquettes",
     "category": "Environment",
@@ -67,12 +45,12 @@
   },
   {
     "id": "proj-004",
-    "name": "Telemedicine Hub",
+    "name": "Alta-Nova",
     "category": "Tech",
     "status": "Ongoing",
     "shortDescription": "Remote health consultations for rural clinics.",
     "problem": "Long travel for basic consultations.",
-    "solution": "Video call platform with local nurses as intermediaries.",
+    "solution": "Providing direct access to healthcare remotely via a digital platform.",
     "impact": {
       "people": 300,
       "revenue": "KES 90,000"
@@ -86,78 +64,5 @@
         "quote": "Saved lives by connecting patients to specialists instantly."
       }
     ]
-  },
-  {
-    "id": "proj-005",
-    "name": "Youth Agripreneurs",
-    "category": "Agriculture",
-    "status": "Completed",
-    "shortDescription": "Training youth in modern farming techniques.",
-    "problem": "Youth unemployment and aging farming population.",
-    "solution": "Vocational training in hydroponics and market linkages.",
-    "impact": {
-      "people": 120,
-      "revenue": "KES 200,000"
-    },
-    "images": [
-      "assets/images/project-5.jpg"
-    ],
-    "testimonials": []
-  },
-  {
-    "id": "proj-006",
-    "name": "School Solar Lights",
-    "category": "Environment",
-    "status": "Completed",
-    "shortDescription": "Solar lighting for night studies in rural schools.",
-    "problem": "No electricity for evening studies.",
-    "solution": "Portable solar lanterns for students.",
-    "impact": {
-      "people": 500,
-      "revenue": "KES 150,000"
-    },
-    "images": [
-      "assets/images/project-6.jpg"
-    ],
-    "testimonials": [
-      {
-        "name": "Headteacher Okumu",
-        "quote": "Students now study after dark with safe lights."
-      }
-    ]
-  },
-  {
-    "id": "proj-007",
-    "name": "Code for Community",
-    "category": "Tech",
-    "status": "Ongoing",
-    "shortDescription": "Free coding workshops for underprivileged youth.",
-    "problem": "Lack of tech skills in underserved communities.",
-    "solution": "Weekly coding clubs teaching practical web dev.",
-    "impact": {
-      "people": 80,
-      "revenue": "KES 30,000"
-    },
-    "images": [
-      "assets/images/project-7.jpg"
-    ],
-    "testimonials": []
-  },
-  {
-    "id": "proj-008",
-    "name": "Scholarship Connect",
-    "category": "Education",
-    "status": "Ongoing",
-    "shortDescription": "Matching platform for student scholarships.",
-    "problem": "Students unaware of available scholarships.",
-    "solution": "Online database and matching service.",
-    "impact": {
-      "people": 50,
-      "revenue": "KES 60,000"
-    },
-    "images": [
-      "assets/images/project-8.jpg"
-    ],
-    "testimonials": []
   }
 ]
