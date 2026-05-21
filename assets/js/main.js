@@ -190,14 +190,18 @@ function initSwipers() {
     });
   }
 
-  document.querySelectorAll('.event-gallery').forEach((el, idx) => {
-    new Swiper(el, {
-      slidesPerView: 1,
-      spaceBetween: 10,
-      loop: true,
-      pagination: { el: `.event-gallery-pagination-${idx}`, clickable: true }
-    });
-  });
+   document.querySelectorAll('.event-gallery').forEach((el, idx) => {
+     new Swiper(el, {
+       slidesPerView: 1,
+       spaceBetween: 10,
+       loop: true,
+       pagination: { el: `.event-gallery-pagination-${idx}`, clickable: true },
+       navigation: {
+         nextEl: `.event-gallery-next-${idx}`,
+         prevEl: `.event-gallery-prev-${idx}`,
+       },
+     });
+   });
 }
 
 function initCounters() {
@@ -377,6 +381,93 @@ function openProjectModal(projectId) {
 function closeModal() {
   document.getElementById('project-modal')?.remove();
   document.getElementById('member-modal')?.remove();
+  document.getElementById('event-image-modal')?.remove();
+}
+
+function openEventImageModal(eventTitle, images, initialIndex = 0) {
+  if (!images || images.length === 0) return;
+
+  let currentIndex = initialIndex;
+
+  function updateImage() {
+    const imgElement = document.getElementById('event-modal-image');
+    if (imgElement) {
+      imgElement.src = images[currentIndex];
+      imgElement.alt = `${eventTitle} - Image ${currentIndex + 1} of ${images.length}`;
+    }
+
+    // Update counter
+    const counterElement = document.getElementById('event-image-counter');
+    if (counterElement) {
+      counterElement.textContent = `${currentIndex + 1} / ${images.length}`;
+    }
+
+    // Update button states
+    const prevBtn = document.getElementById('event-modal-prev');
+    const nextBtn = document.getElementById('event-modal-next');
+    if (prevBtn) prevBtn.disabled = currentIndex === 0;
+    if (nextBtn) nextBtn.disabled = currentIndex === images.length - 1;
+  }
+
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="modal-overlay" id="event-image-modal" role="dialog" aria-labelledby="event-modal-title" tabindex="-1">
+      <div class="modal-content">
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-4">
+            <h2 id="event-modal-title" class="text-2xl font-bold">${eventTitle}</h2>
+            <button class="text-2xl" aria-label="Close" onclick="closeModal()">&times;</button>
+          </div>
+          
+          <div class="relative">
+            <img id="event-modal-image" src="${images[currentIndex]}" alt="${eventTitle} - Image ${currentIndex + 1} of ${images.length}" class="w-full h-96 object-contain rounded-lg border border-gray-200">
+            
+            <div id="event-image-counter" class="absolute bottom-2 right-2 text-white bg-black/50 px-3 py-1 rounded text-sm">
+              ${currentIndex + 1} / ${images.length}
+            </div>
+            
+            <button id="event-modal-prev" class="absolute left-0 top-1/2 -translate-y-1/2 bg-white/70 rounded-full p-4 hover:bg-white/90 transition-colors z-10" aria-label="Previous Image">
+              <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button id="event-modal-next" class="absolute right-0 top-1/2 -translate-y-1/2 bg-white/70 rounded-full p-4 hover:bg-white/90 transition-colors z-10" aria-label="Next Image">
+              <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          
+          <div class="mt-4 text-center text-sm text-gray-500">
+            Swipe or use arrows to navigate through ${images.length} image${images.length !== 1 ? 's' : ''}
+          </div>
+        </div>
+      </div>
+    </div>
+  `);
+
+  // Add event listeners for navigation
+  const modal = document.getElementById('event-image-modal');
+  if (modal) {
+    const prevBtn = document.getElementById('event-modal-prev');
+    const nextBtn = document.getElementById('event-modal-next');
+    
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          updateImage();
+        }
+      });
+    }
+    
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < images.length - 1) {
+          currentIndex++;
+          updateImage();
+        }
+      });
+    }
+  }
+
+  // Focus the modal
+  document.getElementById('event-image-modal')?.focus();
 }
 
 function openMemberModal(member) {
@@ -656,7 +747,7 @@ function eventCard(evt) {
 function pastEventCard(evt, idx) {
   const date = new Date(evt.date).toLocaleDateString();
   const gallery = (evt.gallery || []).map(img => `
-    <div class="swiper-slide"><img src="${img}" alt="${evt.title}" class="w-full h-48 object-cover rounded-xl"></div>
+    <div class="swiper-slide"><img src="${img}" alt="${evt.title}" class="w-full h-48 object-cover rounded-xl cursor-pointer" onclick="openEventImageModal('${evt.title}', ${JSON.stringify(evt.gallery || []).replace(/"/g, '&quot;')}, ${idx})"></div>
   `).join('');
 
   return `
@@ -667,9 +758,17 @@ function pastEventCard(evt, idx) {
       </div>
       <p class="text-gray-600 mt-2">${evt.description}</p>
       ${gallery ? `
-        <div class="swiper event-gallery mt-4">
-          <div class="swiper-wrapper">${gallery}</div>
-          <div class="swiper-pagination event-gallery-pagination-${idx}"></div>
+        <div class="relative">
+          <div class="swiper event-gallery mt-4">
+            <div class="swiper-wrapper">${gallery}</div>
+            <div class="swiper-pagination event-gallery-pagination-${idx}"></div>
+            <button class="event-gallery-prev event-gallery-prev-${idx} absolute left-0 top-1/2 -translate-y-1/2 bg-white/70 rounded-full p-2 hover:bg-white/90 transition-colors z-10" aria-label="Previous">
+              <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button class="event-gallery-next event-gallery-next-${idx} absolute right-0 top-1/2 -translate-y-1/2 bg-white/70 rounded-full p-2 hover:bg-white/90 transition-colors z-10" aria-label="Next">
+              <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
       ` : ''}
     </div>
