@@ -118,5 +118,17 @@
     "bio": "Lecturer in Department of E-learning, providing guidance and support to the club. With a background in education and technology, he helps bridge the gap between academic knowledge and practical application for students.",
     "linkedin": "https://www.linkedin.com/in/eddy-otieno-5506a373/",
     "department": "Executive"
+  },
+  {
+    "id": "tm-013",
+    "name": "Denver Kulecho",
+    "role": "Past President",
+    "type": "executive",
+    "era": "past",
+    "yearServed": "2024-2025",
+    "photo": "assets/images/denver.jpeg",
+    "bio": "Led the club through impactful projects and community partnerships during 2024-2025. Denver's leadership focused on fostering innovation and expanding the club's reach within the university and and reaching the 2025 national expo.",
+    "linkedin": "",
+    "department": "Executive"
   }
 ]
