@@ -31,7 +31,7 @@
     "era": "current",
     "yearServed": "2025-2026",
     "photo": "assets/images/Eunice.jpeg",
-    "bio": "Tech enthusiast, supporting project logistics and coordination.",
+    "bio": "Tech enthusiast providing strategic direction for project development and execution.",
     "linkedin": "https://www.linkedin.com/in/eunice-gesare-76730b375/",
     "department": "Executive"
   },
@@ -43,7 +43,7 @@
     "era": "current",
     "yearServed": "2025-2026",
     "photo": "assets/images/davy.jpeg",
-    "bio": "Engineering student overseeing project execution.",
+    "bio": "Computer Science student supporting project management and execution.",
     "linkedin": null,
     "department": "Executive"
   },
@@ -68,19 +68,19 @@
     "era": "current",
     "yearServed": "2025-2026",
     "photo": "assets/images/okush.jpeg",
-    "bio": "4th year Computer Science. Passionate about social tech solutions.",
+    "bio": "4th year Computer Science. Passionate about social tech solutions. A key player in promoting the club's initiatives and events through strategic marketing efforts.",
     "linkedin": "",
     "department": "Marketing"
   },
   {
     "id": "tm-007",
     "name": "Rollins Otieno",
-    "role": "Deputy Marketing Director",
+    "role": "Assistant Marketing Director",
     "type": "executive",
     "era": "current",
     "yearServed": "2025-2026",
     "photo": "assets/images/davy.jpeg",
-    "bio": "Supporting marketing strategies and campaigns.",
+    "bio": "Supporting marketing efforts and promoting the club's initiatives. Rollins is instrumental in creating engaging content and campaigns to increase the club's visibility and impact.",
     "linkedin": "",
     "department": "Marketing"
   },
@@ -92,7 +92,7 @@
     "era": "current",
     "yearServed": "2025-2026",
     "photo": "assets/images/happy.jpeg",
-    "bio": "Literature student managing documentation of club activities.",
+    "bio": "Literature student responsible for maintaining records, managing communications, and ensuring smooth administrative operations within the club.",
     "linkedin": "",
     "department": "Executive"
   },
