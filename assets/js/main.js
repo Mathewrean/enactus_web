@@ -65,6 +65,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initProjectFilters();
     startCountdown();
     startMemberOfTheHour();
+    setupOfflineDetection();
+    optimizeImages();
   });
 });
 
@@ -419,7 +421,7 @@ function openEventImageModal(eventTitle, images, initialIndex = 0) {
           </div>
           
           <div class="relative">
-            <img id="event-modal-image" src="${images[currentIndex]}" alt="${eventTitle} - Image ${currentIndex + 1} of ${images.length}" class="w-full max-h-[60vh] object-contain rounded-lg border border-gray-200">
+            <img id="event-modal-image" src="${images[currentIndex]}" alt="${eventTitle} - Image ${currentIndex + 1} of ${images.length}" class="w-full max-h-[50vh] object-contain rounded-lg border border-gray-200">
             
             <div id="event-image-counter" class="absolute bottom-2 right-2 text-white bg-black/50 px-3 py-1 rounded text-sm">
               ${currentIndex + 1} / ${images.length}
@@ -784,8 +786,13 @@ function startCountdown() {
   const container = document.querySelector('[data-event-countdown]');
   if (!container) return;
 
-  const upcoming = state.events.filter(e => e.status === 'upcoming')
-    .sort((a,b) => new Date(a.date) - new Date(b.date))[0];
+  // Find the most imminent upcoming event (earliest start time > current time)
+  const now = new Date();
+  const upcomingEvents = state.events
+    .filter(e => e.status === 'upcoming' && new Date(e.date) > now)
+    .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+  const upcoming = upcomingEvents[0]; // Get the earliest upcoming event
 
   if (!upcoming) {
     container.innerHTML = '<p class="text-gray-600">No upcoming events at the moment.</p>';
@@ -944,3 +951,43 @@ modalStyles.textContent = `
   }
 `;
 document.head.appendChild(modalStyles);
+
+// Offline detection
+function setupOfflineDetection() {
+  const offlineBanner = document.getElementById('offline-banner');
+  
+  function updateOfflineStatus() {
+    if (navigator.onLine) {
+      offlineBanner.classList.add('hidden');
+    } else {
+      offlineBanner.classList.remove('hidden');
+    }
+  }
+  
+  // Initial check
+  updateOfflineStatus();
+  
+  // Listen for online/offline events
+  window.addEventListener('online', updateOfflineStatus);
+  window.addEventListener('offline', updateOfflineStatus);
+}
+
+// Image optimization - add loading attributes to all images
+function optimizeImages() {
+  // Add lazy loading to all images
+  document.querySelectorAll('img').forEach(img => {
+    if (!img.hasAttribute('loading')) {
+      img.setAttribute('loading', 'lazy');
+    }
+    
+    // Add decoding async for better performance
+    if (!img.hasAttribute('decoding')) {
+      img.setAttribute('decoding', 'async');
+    }
+  });
+  
+  // Prioritize above-the-fold images (like logos, hero images)
+  document.querySelectorAll('img[src*="logo"], img[src*="hero"], img[src*="enactus-logo"]').forEach(img => {
+    img.setAttribute('loading', 'eager');
+  });
+}
