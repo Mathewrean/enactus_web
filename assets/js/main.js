@@ -392,11 +392,11 @@ function openMemberModal(member) {
           <h2 id="member-title" class="text-3xl font-bold mb-4">${member.name}</h2>
           <div class="space-y-6">
             <div class="text-center">
-              <img src="${member.photo}" alt="${member.name}" class="w-48 h-48 rounded-full mx-auto mb-4 object-cover">
+              <img src="${member.photo}" alt="${member.name}" class="w-96 h-96 rounded-full mx-auto mb-4 object-contain border border-gray-200">
               <p class="text-lg font-semibold">${member.role}</p>
               ${member.department ? `<p class="text-gray-600">${member.department}</p>` : ''}
             </div>
-            <div class="prose">
+            <div class="prose max-w-none">
               <p>${member.bio}</p>
             </div>
             ${linkedinHtml}
@@ -415,7 +415,7 @@ memberModalStyle.textContent = `
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.8);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -423,11 +423,18 @@ memberModalStyle.textContent = `
   }
   .modal-content {
     background: white;
-    border-radius: 12px;
-    max-width: 90%;
+    border-radius: 16px;
+    max-width: 90vw;
     max-height: 90vh;
     overflow-y: auto;
     position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  .modal-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
   }
 `;
 document.head.appendChild(memberModalStyle);
